@@ -57,8 +57,8 @@ async function snapshot(env,ctx,origin){
   const cacheKey=new Request(origin+'/internal/feed')
   let response=await caches.default.match(cacheKey)
   if(!response){
-    const source=await fetch(URL_FEED,{headers:{api_key:env.WMATA_API_KEY},redirect:'error'})
-    if(!source.ok)throw Error('WMATA unavailable')
+    const source=await fetch(URL_FEED,{headers:{api_key:env.WMATA_API_KEY},redirect:'manual'})
+    if(!source.ok)throw Error('WMATA HTTP '+source.status)
     response=new Response(source.body,{headers:{'Cache-Control':'public, max-age=25'}})
     ctx.waitUntil(caches.default.put(cacheKey,response.clone()))
   }
@@ -80,8 +80,8 @@ export default {
       const age=Date.now()/1000-asOf
       if(age>120||age< -30)throw Error('Stale')
       return Response.json({asOf,updates:byStop[match[1]]||[]},{headers})
-    }catch{
-      return Response.json({error:'Live feed unavailable'},{status:503,headers})
+    }catch(error){
+      return Response.json({error:'Live feed unavailable',reason:/^(WMATA HTTP [0-9]{3}|Stale|Invalid snapshot|Missing key)$/.test(error.message)?error.message:error.name},{status:503,headers})
     }
   }
 }
