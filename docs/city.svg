@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 264">
+<defs>
+<pattern id="win" width="12" height="16" patternUnits="userSpaceOnUse"><path fill="#d9edff" d="M3 4h5v8H3z"/></pattern>
+<g id="tree"><circle cy="-33" r="22" fill="#62aab0"/><circle cx="-9" cy="-28" r="14" fill="#458f9f"/><path stroke="#32758d" stroke-width="3" d="M0 0v-39m0 22-9-11"/></g>
+<g id="wheel"><ellipse rx="19" ry="23" fill="#12223e"/><ellipse rx="11" ry="15" fill="#94adc5"/><ellipse rx="7" ry="10" fill="#405779"/><ellipse rx="3" ry="5" fill="#bdd0e1"/></g>
+<pattern id="col" width="10" height="36" patternUnits="userSpaceOnUse"><path fill="#85afd8" d="M0 0h5v36H0z"/></pattern>
+</defs>
+<circle fill="#ffce70" cx="403" cy="87" r="57"/>
+<path fill="#fff" d="M41 89q3-15 23-14a26 26 0 0 1 49 0q30-5 34 14zm226-28q5-12 21-11a20 20 0 0 1 37-2q17-4 24 13zm172 31q2-11 15-10a16 16 0 0 1 30-1q20-4 24 11z"/>
+<path fill="#b2d4f3" d="M0 227h54v-52h35v-32h41v26h84v-37h26v11h45v-33h29v15h33v18h40v-28h42v37h146v-35h31V99h54v145H0z"/>
+<path fill="url(#win)" d="M90 145h37v60H90zM286 115h24v35h-24zM608 103h52v98h-52z"/>
+<path fill="#f7fbff" d="M143 200 151 48l7-16 7 16 9 152z"/><path fill="#90b8df" d="M158 32v168h16l-9-152z"/>
+<g transform="translate(529 0)">
+<path fill="#f6fbff" d="M-96 211v-69h48v-16h10q2-41 31-50V63h14v13q29 9 31 50h10v16h48v69z"/>
+<path fill="#719ac8" d="M-2 63V50h4v13zm-8 3 10-9 10 9zm-26 48q3-29 32-39-17 9-21 39zm22 0q2-28 12-38l-4 38zm20 0L2 76q13 13 14 38zm21 0Q23 89 5 75q29 10 32 39zM-41 114h82v4h-82zM-46 127h92v4h-92zM-96 142h192v5H-96z"/>
+<path fill="url(#col)" d="M-37 118h74v9h-74zM-94 153h188v33H-94z"/><path fill="#eaf6ff" stroke="#8cb1d8" stroke-width="3" d="M-44 153 0 132l44 21z"/>
+</g>
+<use href="#tree" x="60" y="232"/><use href="#tree" x="92" y="216"/><use href="#tree" x="125" y="228"/><use href="#tree" x="511" y="225"/><use href="#tree" x="550" y="216"/><use href="#tree" x="586" y="220"/><use href="#tree" x="618" y="223"/>
+<path fill="#739fc5" d="M0 264 69 222l591-7v49z"/><path fill="#fff" d="m51 260 38-5h69l-37 5zm401-5 29-4h79l-28 4z"/>
+<ellipse fill="#45638b" cx="317" cy="240" rx="181" ry="9"/>
+<g transform="translate(6 0)">
+<path fill="#517293" d="M235 100l16-16h93l23 12 47 3 12 11z"/>
+<path fill="#142845" d="M184 190h286v34l-294 10z"/>
+<use href="#wheel" x="198" y="221"/><use href="#wheel" x="322" y="223"/><use href="#wheel" x="435" y="215" transform="translate(44 24) scale(.9)"/>
+<path fill="#ed3846" d="M275 93 454 111q15 2 15 15l4 95-18 2q-4-35-21-33-19 1-19 35l-70 5q-2-37-24-36-21 1-21 38h-25z"/>
+<path fill="#f4f8fa" d="M279 106 463 120l6 51-189 10z"/>
+<path fill="#193652" d="M282 111 466 125l2 43-186 5z"/>
+<path fill="#254b70" d="M340 116 462 126 432 169l-129 2z"/>
+<path stroke="#e8f3ff" stroke-width="3" d="M306 111v63m36-59v58m36-56v54m28-51v51m26-49v48m21-47v46"/>
+<path fill="#122642" stroke="#f7fbff" stroke-width="3" d="M347 116l37 3v101l-37 2zM278 110l26 2v112h-26z"/>
+<path stroke="#7396b5" stroke-width="2" d="M366 119v100m-75-108v110"/>
+<path fill="#133e86" d="M384 205l32-1-2 21-30 2zm69-4h19v19l-16 3z"/>
+<path fill="#fcfcff" d="M384 196l36-1-4 10-32 1zm65-3h23v8h-19z"/>
+<path fill="#ef3c46" d="M150 111q1-15 16-16l99-3q16 0 16 16v125l-142-2z"/>
+<path fill="#10243e" d="M154 111q2-11 12-11l94-2q14 0 14 11v74H146z"/>
+<text x="214" y="120" text-anchor="middle" fill="#ffca59" font-size="16" font-family="monospace" font-weight="bold">D10 DOWNTOWN</text>
+<path fill="#34577b" d="M157 127h112v51H151z"/><path fill="#51779b" d="M188 127h29l-37 51h-29zm40 0h12l-37 51h-12z"/>
+<path fill="none" stroke="#10243e" stroke-width="4" d="M211 126v55m-57-47-19-1v15m137-15h17v14"/>
+<path fill="#10243e" d="M129 139h11v19h-11zm155-1h11v20h-11z"/>
+<path fill="#fff" d="M143 194h138v25H141z"/><path fill="#174896" d="M140 213h141v19H139z"/>
+<path fill="#10243e" d="M138 225h144v10H138zM145 199h27v13h-27zm101 0h30v13h-30z"/>
+<path stroke="#ffe4a0" stroke-width="6" d="M149 205h18m84 0h20m-74 23h24"/>
+<circle cx="210" cy="200" r="10" fill="#154fc1"/><path stroke="white" stroke-width="2" fill="none" d="M204 204v-8l6 7 6-7v8"/>
+</g></svg>

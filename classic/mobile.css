@@ -1,0 +1,375 @@
+/**
+ * Copyright (C) 2011 Metropolitan Transportation Authority
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+/* =Reset default CSS. 
+    http://programming4.us/mobile/1284.aspx
+-------------------------------------------------------------- */
+html,body,div,span,object,blockquote,pre,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,fieldset,form,label,legend,caption,tr,th,td
+	{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font-weight: normal;
+	vertical-align: baseline;
+	background: transparent;
+}
+
+p {
+	border: 0;
+	font-size: 100%;
+	font-weight: normal;
+	vertical-align: baseline;
+	background: transparent;
+}
+
+a {
+	margin: 0;
+	padding: 0;
+}
+
+h1,h2,h3,h4,h5,h6 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	vertical-align: baseline;
+	background: transparent;
+}
+
+body {
+	line-height: inherit;
+}
+
+body table {
+	margin: 0;
+	padding: 0;
+	font-size: 100%;
+	font-weight: normal;
+	vertical-align: baseline;
+	background: transparent;
+}
+/* remember to highlight insertions somehow! */
+ins {
+	text-decoration: none;
+}
+
+del {
+	text-decoration: line-through;
+}
+/* tables still need 'cellspacing="0"' in the markup */
+body table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* = Override default CSS.
+-------------------------------------------------------------- */
+/* turn off iOS auto test zooming */
+body {
+	background-color: #ffffff;
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	-webkit-text-size-adjust: none;
+}
+
+a:visited,a:active,a {
+	color: #0189c7;
+	text-decoration: none;
+}
+
+a:hover {
+	color: #33CCFF;
+}
+
+h1 {
+	font-size: 110%;
+	font-weight: normal;
+	color: #666666;
+}
+
+h2 {
+	font-size: 100%;
+	font-weight: normal;
+	color: #666666;
+}
+
+h3 {
+	font-size: 100%;
+	font-weight: bold;
+	color: #666666;
+}
+
+div,p {
+	margin: 0 0 0.6em
+}
+
+ol,ul {
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+}
+
+li {
+	list-style: none;
+	margin: 0;
+	margin-bottom: 0.6em;
+	padding: 0;
+}
+
+strong {
+	font-weight: bold;
+}
+
+/* body padding */
+#branding,#searchPanel,#content,#footer,#global-alerts {
+	margin: 0;
+	padding: 0.8em;
+	padding-bottom: 0;
+	padding-top: 0;
+}
+
+.welcome {
+	padding-top: 1em;
+}
+
+#searchPanel {
+	padding-top: .25em;
+	padding-bottom: .8em;
+}
+
+#branding {
+	margin-top: 1.0em;
+	margin-bottom: 0.3em;
+}
+
+#footer {
+	padding-top: 1.0em;
+	padding-bottom: 1.0em;
+}
+
+#mobile-survey {
+	padding-top: 1.0em;
+	padding-bottom: 1.0em;
+}
+
+/* search panel */
+#searchPanel form {
+	position: relative;
+	min-width: 250px;
+	max-width: 94%;
+	height: 34px;
+	display: block;
+	margin-bottom: 0.3em;
+	border: 1px solid rgb(150,150,150);
+	box-shadow: inset 0 3px 8px rgba(232,232,232,1);
+	-moz-box-shadow: inset 0 3px 8px rgba(232,232,232,1);
+   	-webkit-box-shadow: inset 0 3px 8px rgba(232,232,232,1);
+}
+
+#searchPanel .s {
+	background: url("search_icon.png") no-repeat scroll 0 0 rgb(242,242,242);
+	border: 0 none;
+	cursor: pointer;
+	height: 34px;
+	width: 34px;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	display: block;
+	text-indent: -999px;
+	font-size: 0;
+	line-height: 0;
+}
+
+#searchPanel .q {
+	background-color: transparent;
+	border: 0 none;
+	font-family: inherit;
+	font-weight: bold;
+	font-size: 1em;
+	height: 26px;
+	width: 85%;
+	margin-left: 3px;
+	margin-top: 4px;
+}
+
+/* Hides accessibility labels */
+.obscure {
+  position: absolute !important;
+  clip: rect(1px 1px 1px 1px); /* IE6, IE7 */
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
+small {
+	display: block;
+	font-size: 75%;
+	color: #666666;
+}
+.ambiguousLocations,.examples,.stop,.route {
+	padding-top: 0.5em;
+}
+
+.directionAtStop {
+	margin-bottom: .5em;
+	margin-left: 0.3em;
+}
+.stopResultGroupHeader {
+	font-weight: bold;
+	color: rgb(129,129,129);
+	margin-left: 0.3em;
+}
+.arrivalsAtStop li {
+	margin-left: 10px;
+	padding-left: 16px;
+	background-image: url('bullet_bus.png');
+	background-repeat: no-repeat;
+	background-position: left top;
+	zoom: 1;   /* hasLayout fix for IE */
+	line-height: 1.2em;
+}
+
+.arrivalsAtStop li small {
+	display: inline-block;
+	text-align: center;
+}
+.arrivalsAtStopSchedule li {
+	margin-left: 10px;
+	padding-left: 16px;
+	background-image: url('schedule_bullet_bus_v2.png');
+	background-repeat: no-repeat;
+	background-position: left top;
+	zoom: 1;   /* hasLayout fix for IE */
+	line-height: 1.2em;
+}
+.stop .muted {
+	color: rgb(100,100,100);
+	margin-left: 0.3em;
+}
+
+.stop a.muted {
+	color: rgb(130,130,130);
+	margin-left: 0.8em;
+}
+
+.stop .muted.checkBackText {
+	margin-left: 0.8em;
+}
+
+.stop a:HOVER.muted {
+	color: rgb(100,100,100);
+}
+
+.stopHeader {
+	background-color: #eee;
+	min-width: 250px;
+	max-width: 96%;
+}
+
+.stopHeaderText {
+	font-weight: bold;
+	margin-left: 0.3em;  
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+}
+
+#nearby-button-bar {
+	margin-bottom: 0.9em;
+	white-space: nowrap;
+	width: 94%;
+	-webkit-box-shadow: 0px 1px 2px rgba(240, 240, 240, 0.75);
+	-moz-box-shadow: 0px 1px 2px rgba(240, 240, 240, 0.75);
+	box-shadow: 0px 1px 2px rgba(240, 240, 240, 0.75);
+}
+
+#nearby-stops-button, #nearby-routes-button {
+	margin: 0;
+	padding: 0;
+	min-width: 125px;
+	width: 50%;
+	height: 32px;
+	line-height: 30px;
+	display: inline-block;
+	text-align: center;
+	text-shadow:1px 1px 0 rgba(255,255,255,0.5);
+	border-top: 1px solid rgb(255,255,255);
+	border-bottom: 1px solid rgb(180,180,180);
+	-webkit-box-shadow: 0px -1px 1px rgba(200,200,200,0.75);
+	-moz-box-shadow: 0px -1px 1px rgba(200,200,200,0.75);
+	box-shadow: 0px -1px 1px rgba(200,200,200,0.75);
+	background: rgb(255,255,255); /* Old browsers */
+	background: -moz-linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(229,229,229,1) 100%); /* FF3.6+ */
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(255,255,255,1)), color-stop(100%,rgba(229,229,229,1))); /* Chrome,Safari4+ */
+	background: -webkit-linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(229,229,229,1) 100%); /* Chrome10+,Safari5.1+ */
+	background: -o-linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(229,229,229,1) 100%); /* Opera 11.10+ */
+	background: -ms-linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(229,229,229,1) 100%); /* IE10+ */
+	background: linear-gradient(to bottom, rgba(255,255,255,1) 0%,rgba(229,229,229,1) 100%); /* W3C */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#e5e5e5',GradientType=0 ); /* IE6-9 */
+}
+
+#nearby-stops-button {
+	border-right: 1px solid rgb(150,150,150);
+	border-left: 1px solid rgb(200,200,200);
+	-moz-border-radius-topleft: 0.3em;
+	-moz-border-radius-bottomleft: 0.3em;
+	-webkit-border-top-left-radius: 0.3em;
+	-webkit-border-bottom-left-radius: 0.3em;
+}
+
+#nearby-routes-button {
+	border-right: 1px solid rgb(200,200,200);
+	-moz-border-radius-topright: 0.3em;
+	-moz-border-radius-bottomright: 0.3em;
+	-webkit-border-top-right-radius: 0.3em;
+	-webkit-border-bottom-right-radius: 0.3em;
+}
+
+#nearby-stops-button-icon {
+	background: url("stop_icon.png") no-repeat scroll left center;
+	font-size: 0.85em;
+	display: inline-block;
+}
+
+#nearby-routes-button-icon {
+	background: url("route_icon.png") no-repeat scroll left center;
+	font-size: 0.85em;
+	display: inline-block;
+}
+
+.nearby-text {
+	padding-left: 23px;
+}
+
+/* Adapted from OneBusAway NYC mobile.css. Local agency header and controls. */
+@font-face{font-family:Lato;src:url(Lato.ttf)}
+@font-face{font-family:Lato;font-weight:700;src:url(Lato-Bold.ttf)}
+#topbar,#topbar div{margin:0}
+#topbar-top{display:flex;align-items:center;background:#003b60;color:white;padding:8px .8em;gap:12px}
+.logo img{display:block;width:48px;height:48px}
+.wmata-font{font:700 18px/1.16 Lato,Arial,sans-serif}
+#topbar-bottom{height:5px;background:#009ada}
+#mainbox{margin:10px 0 0}
+#credit{padding:0 1.07em 1em}
+#footer p{margin:0}
+#nearby-button-bar{display:flex;margin-top:5px}
+button{font:inherit;color:#0076ad;cursor:pointer}
+#searchPanel .s{background-position:center}
+.stopHeaderText a{display:block}
+#content h3{margin-bottom:.3em}
+#content ol{margin-top:.5em}
+#content li{line-height:1.25}
+#content .actions{margin:1em 0 .5em}
+#content .plain{border:0;background:none;padding:0}
+#content .notice{padding:.5em 0;color:#555}
+#content .stop small{margin:.5em 0}
+@media(max-width:475px){.wmata-font{max-width:255px;font-size:16px}}
