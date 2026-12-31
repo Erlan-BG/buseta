@@ -25,7 +25,7 @@ def convert(name,target):
         ("location.pathname==='/archive'","location.pathname.endsWith('/archive.html')"),
         ("location.pathname.includes('/Help/')","location.pathname.endsWith('/help.html')"),
         ('"/m/wiki/Help/Index"','"help.html"'),('"/archive"','"archive.html"'),
-        ('"/m/index','"index.html'),('"/index"','"desktop.html"'),('href="/"','href="index.html"'),
+        ('"/m/index','"index.html'),('"/index"','"desktop.html"'),('href="/"','href="./"'),
         ('"/classic/','"classic/'),('"/city.svg','"city.svg'),('"/style.css','"style.css'),
         ('<script src="/app.js">','<script src="app.js">'),
         ('<script src=', '<script src="client.js"></script><script src='),
