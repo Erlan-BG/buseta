@@ -76,10 +76,12 @@ function choose(s,scroll=false){
  refresh()
  if(scroll&&innerWidth<=740)$('article').scrollIntoView({behavior:'smooth'})
 }
+let nextRefresh=0
 async function refresh(){
  if(!selected)return
  let n=++version
  $('#refresh').disabled=true
+ $('#countdown').textContent='…'
  $('#stamp').textContent='Updating…'
  try{
    const response=await fetch('/board/'+selected[0])
@@ -90,7 +92,7 @@ async function refresh(){
    render()
  }catch{
    if(n===version){result=null;$('#stamp').textContent='Offline';$('#mode').textContent='Unavailable';$('#rows').innerHTML='<div class="empty">Couldn’t load arrivals. Try refreshing.</div>';$('#more').hidden=true;$('#note').textContent=''}
- }finally{if(n===version)$('#refresh').disabled=false}
+ }finally{if(n===version){nextRefresh=Date.now()+30000;$('#refresh').disabled=false;$('#countdown').textContent='(30s)'}}
 }
 function render(){
  if(!result)return
@@ -121,6 +123,11 @@ fetch('/stops').then(r=>r.json()).then(data=>{
  let id=new URLSearchParams(location.search).get('stop')||[...saved][0]||featured[0]
  if(!featured.includes(id)&&stops.some(s=>s[0]===id))q.value=id
  showList();choose(stops.find(s=>s[0]===id)||stops.find(s=>s[0]===featured[0])||stops[0])
- setInterval(()=>{if(!document.hidden)refresh()},30000)
+ setInterval(()=>{
+   if(document.hidden||$('#refresh').disabled)return
+   const left=Math.ceil((nextRefresh-Date.now())/1000)
+   if(left<=0)refresh()
+   else $('#countdown').textContent='('+left+'s)'
+ },1000)
  document.onvisibilitychange=()=>{if(!document.hidden)refresh()}
 }).catch(()=>list.innerHTML='<div class="empty">Couldn’t load stops. Reload to retry.</div>')

@@ -12,6 +12,32 @@ const header = s => '<div class="stopHeader"><div class="stopHeaderText">'+link(
 const home = '<a href="index.html">Home</a>'
 const bar = '<div id="nearby-button-bar">'+['stops','routes'].map(t=>'<button id="nearby-'+t+'-button" data-type="'+t+'"><span id="nearby-'+t+'-button-icon"><strong class="nearby-text">Nearby '+(t==='stops'?'Stops':'Routes')+'</strong></span></button>').join('')+'</div>'
 let stops=[]
+function setupRefresh(update, target){
+  target.insertAdjacentHTML('beforebegin','<div class="refreshBar"><button id="refresh" type="button">↻ Refresh</button><span id="countdown"></span></div>')
+  const button=$('#refresh'), countdown=$('#countdown')
+  let next=0
+  async function run(){
+    if(button.disabled)return
+    button.disabled=true
+    countdown.textContent='Updating…'
+    try{await update()}
+    finally{
+      next=Date.now()+30000
+      button.disabled=false
+      tick()
+    }
+  }
+  function tick(){
+    if(document.hidden||button.disabled)return
+    const left=Math.ceil((next-Date.now())/1000)
+    if(left<=0)run()
+    else countdown.textContent='Auto-refresh in '+left+'s'
+  }
+  button.onclick=run
+  setInterval(tick,1000)
+  document.onvisibilitychange=()=>{if(!document.hidden)run()}
+  run()
+}
 function bindNearby(){
   document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{
     const type=b.dataset.type
@@ -40,8 +66,7 @@ function near(lat,lon,type){
         }catch{panel.querySelector('.preview')?.remove()}
       }
     }
-    update()
-    setInterval(()=>{if(!document.hidden)update()},30000)
+    if(panels.length)setupRefresh(update,panels[0])
   }
 }
 function list(title,items){
@@ -63,7 +88,7 @@ function list(title,items){
 }
 function detail(s){
   const id=s[0]
-  content.innerHTML='<h3>Bus Stop:</h3><div class="stop">'+header(s)+'<small>Stop #'+id+'</small><div id="times" aria-live="polite">Loading…</div></div><p class="actions"><button class="plain" id="refresh">Refresh</button> | <button class="plain" id="save"></button> | '+home+'</p>'
+  content.innerHTML='<h3>Bus Stop:</h3><div class="stop">'+header(s)+'<small>Stop #'+id+'</small><div id="times" aria-live="polite">Loading…</div></div><p class="actions"><button class="plain" id="save"></button> | '+home+'</p>'
   const star=()=>$('#save').textContent=saved.has(id)?'Remove from Saved Stops':'Save Stop'
   star()
   $('#save').onclick=()=>{
@@ -71,8 +96,6 @@ function detail(s){
     localStorage.busboard=JSON.stringify([...saved]);star()
   }
   async function refresh(){
-    if($('#refresh').disabled)return
-    $('#refresh').disabled=true
     try{
       const {rows,live,reason,asOf}=await arrivals.board(id)
       const groups=new Map()
@@ -93,12 +116,8 @@ function detail(s){
       if(!groups.size)html+='<p class="stopResultGroupHeader muted">No scheduled service at this time for:</p><p>'+routes(s[4])+'</p>'
       $('#times').innerHTML=html+'<small>'+(live?'Live WMATA predictions':esc(reason)+' · Scheduled only')+' · Updated '+fmt.format(asOf?asOf*1000:Date.now())+' ET</small>'
     }catch{$('#times').textContent='Unable to load departures. Please refresh.'}
-    finally{$('#refresh').disabled=false}
   }
-  $('#refresh').onclick=refresh
-  refresh()
-  setInterval(()=>{if(!document.hidden)refresh()},30000)
-  document.onvisibilitychange=()=>{if(!document.hidden)refresh()}
+  setupRefresh(refresh,$('#times'))
 }
 async function start(){
   if(location.pathname.endsWith('/archive.html')){
@@ -118,6 +137,8 @@ async function start(){
   if(!query){
     content.innerHTML=bar+'<h3>Search by:</h3><ul class="examples"><li>Bus stop code: '+link('1001185')+'</li><li>Bus route: '+link('D10')+'</li><li>Intersection: '+link('Edmonston Rd+Decatur St')+'</li></ul>'
     if(saved.size)content.insertAdjacentHTML('beforeend','<h3>Saved Stops:</h3>'+stops.filter(s=>saved.has(s[0])).map(header).join(''))
+    content.insertAdjacentHTML('afterbegin','<div class="refreshBar"><button id="refresh" type="button">↻ Refresh</button></div>')
+    $('#refresh').onclick=()=>location.reload()
     bindNearby()
     return
   }
